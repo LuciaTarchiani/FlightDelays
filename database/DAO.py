@@ -21,3 +21,26 @@ class DAO():
         cursor.close()
         conn.close()
         return result
+
+    @staticmethod
+    def getNodes(num):
+        conn = DBConnect.get_connection()
+
+        result = []
+
+        cursor = conn.cursor(dictionary=True)
+        query = """ select a.ID
+                    from airports a , flights f 
+                    where (a.ID =f.ORIGIN_AIRPORT_ID) or (a.ID = f.DESTINATION_AIRPORT_ID)
+                    group by a.ID 
+                    having count( distinct f.AIRLINE_ID ) > %s
+                """
+
+        cursor.execute(query, (num,))
+
+        for row in cursor:
+            result.append(row["ID"])
+
+        cursor.close()
+        conn.close()
+        return result
