@@ -23,16 +23,40 @@ class View(ft.UserControl):
         self._title = ft.Text("Aereoporti", color="blue", size=24)
         self._page.controls.append(self._title)
 
-        self.compagnieMin = ft.TextField(label="Numero compagnie min", width = 200, hint_text= "inserisci il numero minimo di compagnie")
+        #row1
+        self.compagnieMin = ft.TextField(label="Numero compagnie min",  hint_text= "inserisci il numero minimo di compagnie")
         self.analizza = ft.ElevatedButton(text="Analizza", on_click=self._controller.handle_analizza)
+        row1 = ft.Row([
+            ft.Conteiner(None,width = 250),
+            ft.Conteiner(self.compagnieMin,width =250),
+            ft.Conteiner(self.analizza,width = 250)],alignment=ft.MainAxisAlignment.CENTER)
 
-        row1 = ft.Row([self.compagnieMin, self.analizza],alignment=ft.MainAxisAlignment.CENTER)
-        self._page.controls.append(row1)
+
+        #row2
+        self._ddAeroportoP = ft.Dropdown(label = "Areoporto Pertenza")
+        self._btnAeroportiConnessi = ft.ElevatedButton(text= "Areoporti Connessi", on_click=self._controller.handle_connessi)
+        row2 = ft.Row([
+            ft.Conteiner(None, width=250),
+            ft.Conteiner(self._ddAeroportoP, width=250),
+            ft.Conteiner(self._btnAeroportiConnessi, width=250)], alignment=ft.MainAxisAlignment.CENTER)
+
+        #row3
+        self._ddAeroportoA = ft.Dropdown(label = "Aeroporto Arrivo")
+        self._txtInNTratteMax = ft.TextField(label="Numero tratte massimo")
+        self._btnCercaItinerario = ft.ElevatedButton(text = "Cerca Itinerario", on_click=self._controller.handle_cerca)
+        row3 = ft.Row([
+            ft.Conteiner(self._ddAeroportoA, width=250),
+            ft.Conteiner(self._txtInNTratteMax, width=250),
+            ft.Conteiner(self._btnCercaItinerario, width=250)], alignment=ft.MainAxisAlignment.CENTER)
 
         # List View where the reply is printed
         self.txt_result = ft.ListView(expand=1, spacing=10, padding=20, auto_scroll=True)
-        self._page.controls.append(self.txt_result)
+        #self._page.controls.append(self.txt_result)
+        self._page.add(row1, row2, row3, self.txt_result)
         self._page.update()
+
+
+
 
     @property
     def controller(self):

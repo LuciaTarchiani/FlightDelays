@@ -35,11 +35,32 @@ class DAO():
                     group by a.ID 
                     having count( distinct f.AIRLINE_ID ) > %s
                 """
-
         cursor.execute(query, (num,))
 
         for row in cursor:
             result.append(row["ID"])
+
+        cursor.close()
+        conn.close()
+        return result
+
+    @staticmethod
+    def getAllEdgesPesati():
+        conn = DBConnect.get_connection()
+
+        result = []
+
+        cursor = conn.cursor(dictionary=True)
+        query = """ select LEAST(f.ORIGIN_AIRPORT_ID, f.DESTINATION_AIRPORT_ID) as id_a1, 
+        GREATEST(f.ORIGIN_AIRPORT_ID, f.DESTINATION_AIRPORT_ID) AS id_a2, count(*) as peso
+        from flights f 
+        group by LEAST(f.ORIGIN_AIRPORT_ID, f.DESTINATION_AIRPORT_ID),
+        GREATEST(f.ORIGIN_AIRPORT_ID, f.DESTINATION_AIRPORT_ID)
+                    """
+        cursor.execute(query)
+
+        for row in cursor:
+            result.append((row["id_a1"], row["id_a2"], row["peso"]))
 
         cursor.close()
         conn.close()
