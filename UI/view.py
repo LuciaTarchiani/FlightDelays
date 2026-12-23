@@ -7,6 +7,7 @@ class View(ft.UserControl):
         # page stuff
         self._page = page
         self._page.title = "Template application using MVC and DAO"
+        self._page.window_width = 1000
         self._page.horizontal_alignment = 'CENTER'
         self._page.theme_mode = ft.ThemeMode.LIGHT
         # controller (it is not initialized. Must be initialized in the main, after the controller is created)
@@ -27,27 +28,32 @@ class View(ft.UserControl):
         self.compagnieMin = ft.TextField(label="Numero compagnie min",  hint_text= "inserisci il numero minimo di compagnie")
         self.analizza = ft.ElevatedButton(text="Analizza", on_click=self._controller.handle_analizza)
         row1 = ft.Row([
-            ft.Conteiner(None,width = 250),
-            ft.Conteiner(self.compagnieMin,width =250),
-            ft.Conteiner(self.analizza,width = 250)],alignment=ft.MainAxisAlignment.CENTER)
+            ft.Container(None,width = 250),
+            ft.Container(self.compagnieMin,width =250),
+            ft.Container(self.analizza,width = 250),
+        ft.Container(None,width = 250)],alignment=ft.MainAxisAlignment.CENTER)
 
 
         #row2
         self._ddAeroportoP = ft.Dropdown(label = "Areoporto Pertenza")
         self._btnAeroportiConnessi = ft.ElevatedButton(text= "Areoporti Connessi", on_click=self._controller.handle_connessi)
+        self._ddAeroportoA = ft.Dropdown(label="Aeroporto Arrivo")
+        self._btnTestConnessione = ft.ElevatedButton(text="Test connessione",
+                                                     on_click=self._controller.handle_test_connessione)
         row2 = ft.Row([
-            ft.Conteiner(None, width=250),
-            ft.Conteiner(self._ddAeroportoP, width=250),
-            ft.Conteiner(self._btnAeroportiConnessi, width=250)], alignment=ft.MainAxisAlignment.CENTER)
+            ft.Container(self._ddAeroportoP, width=250),
+            ft.Container(self._btnAeroportiConnessi, width=150),
+        ft.Container(self._ddAeroportoA, width=250),
+        ft.Container(self._btnTestConnessione, width=150)], alignment=ft.MainAxisAlignment.CENTER)
 
         #row3
-        self._ddAeroportoA = ft.Dropdown(label = "Aeroporto Arrivo")
         self._txtInNTratteMax = ft.TextField(label="Numero tratte massimo")
         self._btnCercaItinerario = ft.ElevatedButton(text = "Cerca Itinerario", on_click=self._controller.handle_cerca)
         row3 = ft.Row([
-            ft.Conteiner(self._ddAeroportoA, width=250),
-            ft.Conteiner(self._txtInNTratteMax, width=250),
-            ft.Conteiner(self._btnCercaItinerario, width=250)], alignment=ft.MainAxisAlignment.CENTER)
+            ft.Container(None, width=250),
+            ft.Container(self._txtInNTratteMax, width=250),
+            ft.Container(self._btnCercaItinerario, width=250),
+        ft.Container(None,width = 250)], alignment=ft.MainAxisAlignment.CENTER)
 
         # List View where the reply is printed
         self.txt_result = ft.ListView(expand=1, spacing=10, padding=20, auto_scroll=True)
